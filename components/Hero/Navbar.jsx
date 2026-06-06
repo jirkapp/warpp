@@ -2,64 +2,71 @@ import { useState } from "react";
 import Link from "next/link";
 import NavLinks from "./links";
 import Bluebutton from "../shared/Bluebutton";
+import WarpLogo from "../shared/WarpLogo";
+
 const Navbar = () => {
   const [isNavToggled, setIsNavToggled] = useState(false);
+
   return (
-    <header className="pt-8 lg:pt-1 flex flex-col gap-8">
-      {/* Desktop menu */}
+    <header className="pt-8 lg:pt-5 flex flex-col gap-8">
       <div>
         <div className="flex justify-between items-center">
-          <div className="warp-template-logo" aria-label="WARP TECHNO">
-            <span>WARP</span>
-            <small>TECHNO</small>
-          </div>
+          <Link href="#home">
+            <a className="inline-flex" aria-label="WARP TECHNO home">
+              <WarpLogo />
+            </a>
+          </Link>
 
-          <ul className="hidden lg:flex items-center text-xl gap-16 font-medium text-qiskit-white 2xl:text-4xl 2xl:gap-24">
-            {NavLinks.map((navLink, idx) => {
+          <ul className="hidden lg:flex items-center text-lg gap-14 font-medium text-qiskit-white 2xl:text-3xl 2xl:gap-24">
+            {NavLinks.map((navLink) => {
               return (
-                <Link key={idx} href={navLink.redirect}>
-                  <li className="cursor-pointer hover:text-qiskit-yellow transition-all duration-500 relative">
-                    {navLink.content == "Home" && (
-                      <div className="absolute left-0 -bottom-[4px] h-[5px] w-4/6 bg-qiskit-white"></div>
-                    )}
-                    <p>{navLink.content}</p>
-                  </li>
-                </Link>
+                <li className="relative" key={navLink.content}>
+                  <Link href={navLink.redirect}>
+                    <a className="cursor-pointer hover:text-qiskit-yellow transition-all duration-500 relative">
+                      {navLink.content === "Home" && (
+                        <span className="absolute left-0 -bottom-[8px] h-[3px] w-4/6 bg-qiskit-white" />
+                      )}
+                      {navLink.content}
+                    </a>
+                  </Link>
+                </li>
               );
             })}
           </ul>
 
           <div className="hidden lg:flex">
-            <Bluebutton title={"Preview"} />
+            <Bluebutton title="Login" />
           </div>
 
-          <div
+          <button
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded={isNavToggled}
             onClick={() => setIsNavToggled(!isNavToggled)}
             className="flex flex-col cursor-pointer gap-2 lg:hidden"
           >
-            <div className="burger-line"></div>
-            <div className="burger-line"></div>
-            <div className="burger-line"></div>
-          </div>
+            <span className="burger-line" />
+            <span className="burger-line" />
+            <span className="burger-line" />
+          </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {isNavToggled && (
         <div className="flex flex-col items-center lg:hidden">
-          <ul className="flex flex-col items-center text-xl gap-16 font-medium text-qiskit-white 2xl:text-4xl 2xl:gap-24">
-            {NavLinks.map((navLink, idx) => {
+          <ul className="flex flex-col items-center text-xl gap-10 font-medium text-qiskit-white">
+            {NavLinks.map((navLink) => {
               return (
-                <Link key={idx} href={navLink.redirect}>
-                  <li
-                    className="cursor-pointer relative transition-all duration-500 hover:text-qiskit-yellow"
-                  >
-                    {navLink.content == "Home" && (
-                      <div className="absolute left-2 -bottom-[4px] h-[5px] w-4/6 bg-qiskit-white"></div>
-                    )}
-                    <p>{navLink.content}</p>
-                  </li>
-                </Link>
+                <li className="relative" key={navLink.content}>
+                  <Link href={navLink.redirect}>
+                    <a className="cursor-pointer relative transition-all duration-500 hover:text-qiskit-yellow">
+                      {navLink.content === "Home" && (
+                        <span className="absolute left-0 -bottom-[8px] h-[3px] w-4/6 bg-qiskit-white" />
+                      )}
+                      {navLink.content}
+                    </a>
+                  </Link>
+                </li>
               );
             })}
           </ul>

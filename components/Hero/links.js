@@ -4,12 +4,12 @@ const navLinks = [
     redirect: "#home",
   },
   {
-    content: "Access",
-    redirect: "#home",
+    content: "Events",
+    redirect: "#events",
   },
   {
-    content: "Preview",
-    redirect: "#home",
+    content: "News",
+    redirect: "#news",
   },
 ];
 

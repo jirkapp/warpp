@@ -12,6 +12,10 @@ module.exports = {
       "2xl": "1536px",
     },
     colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      white: "#FFFFFF",
+      black: "#000000",
       "qiskit-white": "#FFFFFF",
       "qiskit-black": "#030711",
       "qiskit-yellow": "#FDDC69",

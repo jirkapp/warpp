@@ -1,15 +1,11 @@
-import Image from "next/image";
 import Navbar from "./Navbar";
-import Arrow from "../../images/shapes/Arrow.png";
-import GDGAlgiers from "../../images/logos/GDGAlgiers-white.png";
 import CounterContainer from "./CounterContainer";
-import Maqam from "../../images/shapes/MaqamWhite.png";
-import Atom from "../../images/shapes/atomWhite.png";
-import Globe from "../../images/shapes/globe.png";
-import Computer from "../../images/shapes/computerWhite.png";
 import Purpulebutton from "../shared/Purpulebutton";
 import Tilt from "react-parallax-tilt";
 import Typewriter from "typewriter-effect";
+import WarpLogo from "../shared/WarpLogo";
+
+const COUNTDOWN_DEADLINE = new Date("2026-09-15T00:00:00Z").getTime();
 
 const Hero = ({
   email,
@@ -21,20 +17,12 @@ const Hero = ({
   password,
 }) => {
   return (
-    <section id="home" className="min-h-screen hero-bg">
-      <div className="section-container pb-24 md:pb-0">
+    <section id="home" className="min-h-screen hero-bg warp-dark-scene">
+      <div className="warp-bg-noise" aria-hidden="true" />
+      <div className="section-container relative z-10 pb-20 md:pb-24">
         <Navbar />
-        <div className="flex flex-col gap-16 lg:gap-0 relative">
-          <div className="w-12 h-12 absolute top-1/4 left-4 lg:top-4 lg:left-4">
-            <Image src={Atom} alt="Decorative WARP atom" />
-          </div>
-          <div className="w-12 h-12 absolute top-12 left-[90%] lg:top-4 lg:left-1/4">
-            <Image src={Globe} alt="Decorative WARP globe" />
-          </div>
-          <div className="hidden lg:block w-16 h-16 absolute top-4 right-16">
-            <Image src={Maqam} alt="Decorative WARP shape" />
-          </div>
-          <div className="flex flex-col lg:flex-row items-center">
+        <div className="relative flex flex-col gap-14 py-16 lg:gap-12 lg:py-20 2xl:py-28">
+          <div className="flex flex-col lg:flex-row items-center gap-14 lg:gap-8">
             <div className="flex flex-col gap-7 flex-1 lg:pl-12 text-qiskit-white">
               {isAuthenticated ? (
                 <AuthenticatedMessage />
@@ -50,33 +38,16 @@ const Hero = ({
               )}
             </div>
 
-            <div className="flex-1 pt-20 lg:pt-0 order-first lg:order-last">
-              <Tilt>
-                <div className="warp-hero-mark" aria-label="WARP TECHNO visual mark">
-                  <div className="warp-hero-mark__ring" />
-                  <p>WARP</p>
-                  <span>TECHNO</span>
+            <div className="flex-1 order-first lg:order-last">
+              <Tilt tiltMaxAngleX={8} tiltMaxAngleY={8} glareEnable glareMaxOpacity={0.12}>
+                <div className="warp-hero-logo-shell">
+                  <WarpLogo variant="hero" />
                 </div>
               </Tilt>
             </div>
           </div>
 
-          <div className="flex items-center">
-            <div className="hidden lg:flex warp-community-mark" aria-label="WARP TECHNO">
-              <Image src={GDGAlgiers} alt="WARP TECHNO community mark" />
-            </div>
-            <CounterContainer countDownLimit={1798761600000} />
-          </div>
-
-          <div className="w-12 h-12 absolute bottom-16 left-8">
-            <Image src={Atom} alt="Decorative WARP atom" />
-          </div>
-          <div className="hidden lg:block w-12 h-12 absolute bottom-1/4 right-8">
-            <Image src={Globe} alt="Decorative WARP globe" />
-          </div>
-          <div className="hidden lg:block w-12 h-12 absolute bottom-1/4 right-2/4">
-            <Image src={Computer} alt="Decorative WARP computer" />
-          </div>
+          <CounterContainer countDownLimit={COUNTDOWN_DEADLINE} />
         </div>
       </div>
     </section>
@@ -86,7 +57,8 @@ const Hero = ({
 function LoginIntro({ email, error, onEmailChange, onLogin, onPasswordChange, password }) {
   return (
     <>
-      <h1 className="font-bold text-center lg:text-left text-4xl lg:text-6xl 2xl:text-7xl leading-[4.5rem]">
+      <p className="warp-eyebrow">Private event signal</p>
+      <h1 className="font-bold text-center lg:text-left text-5xl lg:text-7xl 2xl:text-8xl leading-[0.95] tracking-[-0.06em]">
         <Typewriter
           options={{
             strings: ["WARP TECHNO"],
@@ -95,7 +67,7 @@ function LoginIntro({ email, error, onEmailChange, onLogin, onPasswordChange, pa
           }}
         />
       </h1>
-      <p className="font-medium text-center lg:text-left leading-[2rem] lg:text-2xl 2xl:text-4xl 2xl:leading-[2.875rem]">
+      <p className="font-medium text-center lg:text-left leading-[2rem] lg:text-2xl 2xl:text-4xl 2xl:leading-[2.875rem] text-white/78">
         Private techno signal access.
       </p>
       <form className="warp-template-login" onSubmit={onLogin}>
@@ -124,13 +96,8 @@ function LoginIntro({ email, error, onEmailChange, onLogin, onPasswordChange, pa
           </label>
         </div>
         {error ? <p className="warp-template-login__error" role="alert">{error}</p> : null}
-        <div className="flex items-end">
-          <div className="relative h-[67px] bounce w-[67px] 2xl:w-[101px] 2xl:h-[114px]">
-            <Image src={Arrow} alt="Arrow pointing to access button" layout="fill" />
-          </div>
-          <div className="mb-[-50px] 2xl:mb-[-110px]">
-            <Purpulebutton title="Enter Preview" type="submit" />
-          </div>
+        <div className="flex justify-center lg:justify-start">
+          <Purpulebutton title="Enter Preview" type="submit" />
         </div>
       </form>
     </>
@@ -140,10 +107,11 @@ function LoginIntro({ email, error, onEmailChange, onLogin, onPasswordChange, pa
 function AuthenticatedMessage() {
   return (
     <div className="flex flex-col gap-7">
-      <h1 className="font-bold text-center lg:text-left text-4xl lg:text-6xl 2xl:text-7xl leading-[4.5rem]">
+      <p className="warp-eyebrow">Authenticated</p>
+      <h1 className="font-bold text-center lg:text-left text-5xl lg:text-7xl 2xl:text-8xl leading-[0.95] tracking-[-0.06em]">
         WARP TECHNO is currently under development.
       </h1>
-      <p className="font-medium text-center lg:text-left leading-[2rem] lg:text-2xl 2xl:text-4xl 2xl:leading-[2.875rem]">
+      <p className="font-medium text-center lg:text-left leading-[2rem] lg:text-2xl 2xl:text-4xl 2xl:leading-[2.875rem] text-white/78">
         Full experience coming soon.
       </p>
     </div>

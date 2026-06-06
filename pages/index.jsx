@@ -43,6 +43,26 @@ export default function Home() {
         onPasswordChange={setPassword}
         password={password}
       />
+      <PlaceholderSection
+        id="events"
+        title="Upcoming Events"
+        text="Events will be announced soon."
+      />
+      <PlaceholderSection id="news" title="Latest News" text="News and updates are coming soon." />
     </>
+  );
+}
+
+function PlaceholderSection({ id, text, title }) {
+  return (
+    <section id={id} className="warp-placeholder-section">
+      <div className="section-container">
+        <div className="warp-placeholder-card">
+          <p className="warp-eyebrow">WARP TECHNO</p>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </div>
+      </div>
+    </section>
   );
 }
