@@ -1,31 +1,37 @@
-import { useState, useEffect } from 'react';
-import getRemainingTime from '../../utils/countDownTimer'
+import { useState, useEffect } from "react";
+import getRemainingTime from "../../utils/countDownTimer";
 import CounterAtom from "./CounterAtom";
-const CounterContainer = ({ countDownLimit }) => {
-    const defaultRemainingTime = {
-        days: '00',
-        hours: '00',
-        minutes: '00',
-        seconds: '00',
-    }
-    const [remainingTime, setRemainingTime] = useState(defaultRemainingTime)
-    const updateRemainingTime = (countdown) => {
-        setRemainingTime(getRemainingTime(countdown))
-    }
-    useEffect(() => {
-        const timer = setInterval(() => {
-            updateRemainingTime(countDownLimit)
-        }, 1000)
 
-        return () => clearInterval(timer)
-    }, [countDownLimit])
+const CountdownDeadline = new Date("2026-09-15T00:00:00Z").getTime();
+
+const CounterContainer = ({ countDownLimit = CountdownDeadline }) => {
+  const defaultRemainingTime = {
+    days: "00",
+    hours: "00",
+    minutes: "00",
+    seconds: "00",
+  };
+  const [remainingTime, setRemainingTime] = useState(defaultRemainingTime);
+
+  useEffect(() => {
+    const updateRemainingTime = () => {
+      setRemainingTime(getRemainingTime(countDownLimit));
+    };
+
+    updateRemainingTime();
+    const timer = setInterval(updateRemainingTime, 1000);
+
+    return () => clearInterval(timer);
+  }, [countDownLimit]);
+
   return (
-    <div className="flex justify-center grow mt-12 lg:mt-0">
-      <div className="flex items-center gap-12 lg:gap-8 lg:flex-row 2xl:gap-24">
-        <CounterAtom time="Days" timeleft={remainingTime.days}/>
-        <CounterAtom time="Hrs" timeleft={remainingTime.hours}/>
-        <CounterAtom time="Mins" timeleft={remainingTime.minutes}/>
-        <CounterAtom time="Secs" isHidden={true} timeleft={remainingTime.seconds}/>
+    <div className="warp-countdown-wrap">
+      <p className="warp-countdown-kicker">Countdown to September 15, 2026</p>
+      <div className="warp-countdown-grid">
+        <CounterAtom time="Days" timeleft={remainingTime.days} />
+        <CounterAtom time="Hrs" timeleft={remainingTime.hours} />
+        <CounterAtom time="Mins" timeleft={remainingTime.minutes} />
+        <CounterAtom time="Secs" isHidden={true} timeleft={remainingTime.seconds} />
       </div>
     </div>
   );
