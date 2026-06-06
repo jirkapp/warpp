@@ -1,30 +1,20 @@
 import Head from "next/head";
-import OurSpeakers from "../components/OurSpeakers/Index";
-import AboutUs from "../components/AboutUs/Index";
-import TheyTrustedUs from "../components/TheyTrustedUs/Index";
-import OurPartners from "../components/OurPartners/Index";
-import Agenda from "../components/Agenda/Index";
-import AboutEvent from "../components/AboutEvent/Index";
-import Footer from "../components/Footer/Index";
-import Hero from "../components/Hero/Index";
+import WarpTechnoPreview from "../components/WarpTechnoPreview";
+
 export default function Home() {
   return (
     <>
       <Head>
-        <title>WTM Algiers Qiskit2022</title>
-        <link rel="shortcut icon" href="/qiskit.png" />
+        <title>WARP TECHNO</title>
+        <meta
+          name="description"
+          content="WARP TECHNO is a premium dark underground techno experience currently under development."
+        />
+        <meta name="theme-color" content="#050507" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </Head>
 
-      <Hero />
-      <main className="font-IBM-Plex">
-        <AboutEvent />
-        <AboutUs />
-        <OurPartners />
-        <OurSpeakers/>
-        <TheyTrustedUs />
-        <Agenda />
-      </main>
-      <Footer />
+      <WarpTechnoPreview />
     </>
   );
 }
