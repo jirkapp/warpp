@@ -67,3 +67,111 @@ html {
     transform: translateY(-15px);
   }
 }
+
+.warp-template-logo {
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.warp-template-logo span {
+  font-size: clamp(1.6rem, 3vw, 3.5rem);
+}
+
+.warp-template-logo small {
+  color: #fddc69;
+  font-size: clamp(0.7rem, 1vw, 1.15rem);
+  letter-spacing: 0.42em;
+  margin-top: 0.35rem;
+}
+
+.warp-template-login {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 44rem;
+}
+
+.warp-template-login span {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.warp-template-login input {
+  background: rgba(255, 255, 255, 0.16);
+  border: 3px solid #ffffff;
+  color: #ffffff;
+  font-weight: 500;
+  outline: none;
+  padding: 0.85rem 1rem;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.warp-template-login input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.warp-template-login input:focus {
+  border-color: #fddc69;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.22);
+}
+
+.warp-template-login__error {
+  color: #fddc69;
+  font-weight: 700;
+}
+
+.warp-hero-mark {
+  align-items: center;
+  aspect-ratio: 1;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 36rem;
+  position: relative;
+  text-align: center;
+  width: min(90vw, 36rem);
+}
+
+.warp-hero-mark__ring {
+  animation: spin 18s linear infinite;
+  border: 10px solid rgba(255, 255, 255, 0.86);
+  border-left-color: #fddc69;
+  border-radius: 999px;
+  border-top-color: #9ef0f0;
+  inset: 8%;
+  position: absolute;
+}
+
+.warp-hero-mark p {
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  line-height: 0.85;
+  position: relative;
+}
+
+.warp-hero-mark span {
+  color: #fddc69;
+  font-size: clamp(1rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  position: relative;
+}
+
+.warp-community-mark {
+  filter: brightness(0) invert(1);
+  opacity: 0.22;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

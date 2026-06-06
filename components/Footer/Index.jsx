@@ -12,7 +12,7 @@ const Footer = () => {
   return (
     <footer className="mt-32 footer-bg text-qiskit-white flex flex-col gap-6 relative">
       <div className="hidden lg:block absolute top-4 left-[33rem]">
-        <Image src={GlobeShape} height={42} width={42} />
+        <Image src={GlobeShape} height={42} width={42} alt="Decorative globe" />
       </div>
       <div className="flex flex-col items-center lg:items-start lg:flex-row">
         <div className="cursor-pointer -mt-16 order-first lg:order-last ">
@@ -25,10 +25,10 @@ const Footer = () => {
             {/* LOGOS */}
             <div className="flex items-center gap-7">
               <div className="cursor-pointer">
-                <Image src={WTMWHITE} />
+                <Image src={WTMWHITE} alt="WARP TECHNO" />
               </div>
               <div className="cursor-pointer">
-                <Image src={GDGWHITE} />
+                <Image src={GDGWHITE} alt="WARP TECHNO" />
               </div>
             </div>
 
@@ -48,7 +48,7 @@ const Footer = () => {
                         key={idx}
                         className="cursor-pointer"
                       >
-                        <Image src={socialMedia.logo} />
+                        <Image src={socialMedia.logo} alt="Social link" />
                       </a>
                     );
                   })}
@@ -87,10 +87,10 @@ const Footer = () => {
       </div>
 
       <div className="absolute bottom-[4rem] -left-10 lg:bottom-0 lg:left-0">
-        <Image src={AlgeriaSymbol} height={74} width={107} />
+        <Image src={AlgeriaSymbol} height={74} width={107} alt="Decorative shape" />
       </div>
       <div className="absolute bottom-[4rem] right-0 lg:bottom-0 lg:right-1/4">
-        <Image src={GlobeShape} height={42} width={42} />
+        <Image src={GlobeShape} height={42} width={42} alt="Decorative globe" />
       </div>
     </footer>
   );

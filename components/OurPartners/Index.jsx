@@ -57,14 +57,14 @@ const OurPartners = () => {
                 </div>
                 <Link href={partner.redirect}>
                   <a target="__blank">
-                    <Image src={partner.src} />
+                    <Image src={partner.src} alt="WARP TECHNO partner" />
                   </a>
                 </Link>
               </div>
             ))}
           </div>
           <div className=" hidden lg:flex  md:ml-32  md:-mt-40  opacity-50">
-            <Image src={computer} height={50} width={50} />
+            <Image src={computer} height={50} width={50} alt="Decorative computer" />
           </div>
         </div>
         <div className="w-1/12">

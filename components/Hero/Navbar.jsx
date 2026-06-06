@@ -1,7 +1,5 @@
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import WTMAlgiers from "../../images/logos/WTMAlgiers-white.png";
 import NavLinks from "./links";
 import Bluebutton from "../shared/Bluebutton";
 const Navbar = () => {
@@ -11,8 +9,9 @@ const Navbar = () => {
       {/* Desktop menu */}
       <div>
         <div className="flex justify-between items-center">
-          <div>
-            <Image src={WTMAlgiers} alt="WTM Algiers" />
+          <div className="warp-template-logo" aria-label="WARP TECHNO">
+            <span>WARP</span>
+            <small>TECHNO</small>
           </div>
 
           <ul className="hidden lg:flex items-center text-xl gap-16 font-medium text-qiskit-white 2xl:text-4xl 2xl:gap-24">
@@ -31,7 +30,7 @@ const Navbar = () => {
           </ul>
 
           <div className="hidden lg:flex">
-            <Bluebutton title={"Join us"} />
+            <Bluebutton title={"Preview"} />
           </div>
 
           <div

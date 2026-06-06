@@ -1,8 +1,9 @@
-const Button = ({ title }) => {
+const Button = ({ disabled = false, title, type = "button" }) => {
   return (
     <button
-      disabled={true}
-      className="z-2 cursor-not-allowed"
+      disabled={disabled}
+      type={type}
+      className={`z-2 ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
     >
       <div className="bg-[url('/hero/purpule_button.svg')] bg-no-repeat bg-center bg-contain z-10">
         <div className=" place-content-center flex justify-center">
